@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LMS Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main">
+  <div class="card">
+    <h1>LMS Portal</h1>
+    <p class="subtitle">Login to your account</p>
+
+    <div class="roles">
+      <button class="active" onclick="selectRole(this)">Intern</button>
+      <button onclick="selectRole(this)">Faculty</button>
+      <button onclick="selectRole(this)">Organization</button>
+      <button onclick="selectRole(this)">Admin</button>
+    </div>
+
+    <p id="roleText">Selected Role: Intern</p>
+    <p id="roleFeature">Apply for internships and submit assignments.</p>
+
+    <input type="email" placeholder="Email Address">
+    <input type="password" placeholder="Password">
+
+    <button class="primary">Login</button>
+
+    <div class="links">
+      <a href="forgot.html">Forgot Password?</a>
+      <p>New here? <a href="signup.html">Create Account</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+function selectRole(button) {
+  let buttons = document.querySelectorAll(".roles button");
+
+  buttons.forEach(btn => btn.classList.remove("active"));
+  button.classList.add("active");
+
+  let role = button.innerText;
+
+  document.getElementById("roleText").innerText =
+    "Selected Role: " + role;
+
+  let featureText = "";
+
+  if(role === "Intern") {
+    featureText = "Apply for internships and submit assignments.";
+  } else if(role === "Faculty") {
+    featureText = "Manage students and evaluate assignments.";
+  } else if(role === "Organization") {
+    featureText = "Post internships and hire candidates.";
+  } else if(role === "Admin") {
+    featureText = "Manage platform and users.";
+  }
+
+  document.getElementById("roleFeature").innerText = featureText;
+}
+</script>
+
+</body>
+</html>
